@@ -1,61 +1,54 @@
 # Богдан Реньго
 
-### Python Backend Developer | FastAPI | PostgreSQL | SQLAlchemy | asyncio
+**Junior Python Backend & AI Developer** · FastAPI · PostgreSQL 16 · SQLAlchemy 2.0 · asyncio · Docker · Local RAG
 
-Разрабатываю Backend-приложения на Python, REST API и фоновые сервисы.
+Разрабатываю асинхронные backend-сервисы на Python, REST API, конкурентные очереди задач и локальные AI/RAG-сервисы. Открыт к позициям Junior Python Backend, AI Engineer Junior и стажировкам, удаленно или гибрид в Москве.
 
-Интересуюсь архитектурой Backend-систем, асинхронной обработкой, конкурентным доступом к данным и проектированием очередей задач.
+[Портфолио и резюме PDF](https://bogdan-95.github.io/my_business_card/) · [Telegram @bodya_95](https://t.me/bodya_95) · [LinkedIn](https://www.linkedin.com/in/bogdan-rengo-908213435/) · [Email](mailto:b95rengo@gmail.com)
 
+---
 
-## Featured Projects
+## Ключевые проекты
 
-### [Content Factory Console](https://github.com/Bogdan-95/content-factory-console)
+### 1. Offline Local RAG Proxy · Локальный AI-сервис поиска по документам
+- OpenAI-совместимый RAG-прокси на стандартной библиотеке Python 3.12 и Ollama для конфиденциальных документов 150+ страниц полностью без интернета.
+- Собственный XML-парсер сложных таблиц `.docx`, гибридный поиск `bge-m3` + `BM25` и дисковое кэширование индекса.
+- **Результат:** ответ за 1.5–4.5 с, холодный старт индекса за 0.1 с, `qwen3:8b` и `bge-m3` помещаются в 8 ГБ VRAM. Локальный проект, готов показать код и демо на созвоне.
 
-REST API и система фоновой обработки задач генерации изображений.
+### 2. [Content Factory Console](https://github.com/Bogdan-95/content-factory-console) · Асинхронный backend и очередь генерации медиа
+`FastAPI` · `Pydantic v2` · `PostgreSQL 16` · `SQLAlchemy 2.0` · `Alembic` · `Docker Compose` · `GitHub Actions`
+- Конкурентно-безопасная очередь задач прямо в PostgreSQL 16 через `SELECT ... FOR UPDATE SKIP LOCKED`.
+- Асинхронный воркер на `httpx` и `Tenacity` с таймаутами, повторами и контролем зависших задач через `lease` и `heartbeat`.
+- **Результат:** параллельная работа воркеров без гонок и дублей, подтверждено 52 автотестами на реальной PostgreSQL 16 в CI.
 
-**FastAPI · PostgreSQL · SQLAlchemy · Alembic · Docker**
+### 3. [Quote Showcase](https://github.com/Bogdan-95/quote-showcase) · Потоковый FastAPI-каталог в жестких лимитах памяти
+`FastAPI` · `asyncio.Lock` · `LRU + TTL` · `Docker`
+- Потоковый импорт JSON-каталогов до 110 МБ в лимите 256 МБ RAM и 0.5 CPU без полной загрузки файла в память.
+- Хранение сырых JSON-байтов, ограниченный LRU-кэш 512 КБ с TTL 15 секунд и защита от thundering herd через single-flight.
+- **Результат:** стабильный импорт до 110 МБ и экономия около 50 МБ RAM на каждых 100 тысячах записей.
 
-- Очередь задач на PostgreSQL.
-- Конкурентный захват заданий через `FOR UPDATE SKIP LOCKED`.
-- Отдельный Worker.
-- Docker Compose и GitHub Actions.
+### 4. [Daily Horoscope Bot](https://github.com/Bogdan-95/horoscope-bot) · Облачный Telegram-бот рассылок
+`aiogram 3` · `asyncio` · `SQLite` · `Docker` · `Beget Cloud`
+- Ежедневная рассылка по часовым поясам, каскадные `timeout` и `fallback` для внешних API, автоматическая ротация бэкапов SQLite.
+- **Результат:** около 3 месяцев круглосуточной работы на облачном сервере без ручного перезапуска и потери базы.
 
-### [Quote Showcase](https://github.com/Bogdan-95/quote-showcase)
+### 5. [Internet Speed Measurer](https://github.com/Bogdan-95/internet-speed-measurer) · CLI-утилита замера скорости сети
+`Python` · `argparse` · `unittest.mock` · `Ruff`
+- Потоковое чтение блоками по 64 КБ, серия из 10 запросов, обработка 7 типов сетевых ошибок.
+- **Результат:** 28 изолированных unit-тестов без реальной сети на чистой стандартной библиотеке Python.
 
-Асинхронный сервис каталога с потоковым импортом и ограниченным кэшем.
+---
 
-**FastAPI · asyncio · LRU · TTL · Streaming**
+## Технический стек
 
-- Потоковая обработка больших JSON-снимков.
-- Ограничение потребления памяти.
-- Single Flight для конкурентных запросов.
-- Нагрузочные сценарии.
+- **Backend и API:** Python 3.11–3.12, FastAPI, Pydantic v2, asyncio, REST API, aiogram 3, httpx, Tenacity
+- **Базы данных:** PostgreSQL 16, SQLAlchemy 2.0, Alembic, SQLite, Peewee
+- **AI и поиск:** Ollama, локальные RAG-пайплайны, bge-m3, BM25, OpenAI-совместимые API, ComfyUI API
+- **Тесты и DevOps:** pytest, unittest.mock, Ruff, Docker, Docker Compose, GitHub Actions CI, Linux, Bash, Git
 
-### [Internet Speed Measurer](https://github.com/Bogdan-95/internet-speed-measurer)
+## Контакты
 
-CLI-утилита для измерения скорости HTTP-загрузки.
-
-**Python · urllib · unittest · Mock**
-
-- Потоковое скачивание.
-- Обработка сетевых ошибок.
-- Unit-тесты без реальной сети.
-- Только стандартная библиотека Python.
-
-## Tech Stack
-
-**Language:** Python 3.11–3.12, OOP, Type Hints, asyncio
-
-**Backend:** FastAPI, REST API, Pydantic, aiogram
-
-**Databases:** PostgreSQL, SQLite, SQLAlchemy 2.0, Alembic
-
-**Infrastructure:** Docker, Docker Compose, Linux, Bash
-
-**Testing & Tools:** pytest, unittest, unittest.mock, Ruff, Git, GitHub Actions
-
-## Contacts
-
-- GitHub: https://github.com/Bogdan-95
-- Telegram: https://t.me/bodya_95
-- Email: b95rengo@gmail.com
+- **Сайт-визитка и резюме PDF:** https://bogdan-95.github.io/my_business_card/
+- **Telegram:** https://t.me/bodya_95
+- **LinkedIn:** https://www.linkedin.com/in/bogdan-rengo-908213435/
+- **Email:** b95rengo@gmail.com
